@@ -1,155 +1,47 @@
 #!/usr/bin/env bash
+set -euo pipefail
 
-set -e
+install_dir="$HOME/.local/share/openfetch"
+bin_dir="$HOME/.local/bin"
+source_script="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/openfetch.py"
 
-echo ""
-echo "=================================="
-echo "        OpenFetch Installer"
-echo "=================================="
-echo ""
-
-# --------------------------------------------------
-# Paths
-# --------------------------------------------------
-
-PROJECT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-MAIN_FILE="$PROJECT_DIR/src/cli/main.js"
-
-INSTALL_DIR="$HOME/.local/bin"
-LAUNCHER="$INSTALL_DIR/openfetch"
-
-# --------------------------------------------------
-# Check Node.js
-# --------------------------------------------------
-
-echo "[1/5] Checking Node.js..."
-
-if ! command -v node >/dev/null 2>&1; then
-    echo ""
-    echo "ERROR: Node.js was not found."
-    echo "OpenFetch requires Node.js 18 or newer."
+if [[ ! -f "$source_script" ]]; then
+    echo "Error: openfetch.py was not found next to install.sh." >&2
+    echo "Place install.sh and openfetch.py in the same directory." >&2
     exit 1
 fi
 
-NODE_VERSION="$(node --version)"
-NODE_MAJOR="$(node -p "process.versions.node.split('.')[0]")"
-
-if [ "$NODE_MAJOR" -lt 18 ]; then
-    echo ""
-    echo "ERROR: OpenFetch requires Node.js 18 or newer."
-    echo "Found: $NODE_VERSION"
+if ! command -v python3 >/dev/null 2>&1; then
+    echo "Error: Python 3 was not found. Install Python 3.10+ and try again." >&2
     exit 1
 fi
 
-echo "Node.js $NODE_VERSION found."
+mkdir -p "$install_dir" "$bin_dir"
+cp "$source_script" "$install_dir/openfetch.py"
 
-# --------------------------------------------------
-# Check OpenFetch
-# --------------------------------------------------
+echo "Creating Python virtual environment and installing dependencies..."
+python3 -m venv "$install_dir/venv"
+"$install_dir/venv/bin/python" -m pip install --upgrade pip
+"$install_dir/venv/bin/python" -m pip install httpx rich
 
-echo "[2/5] Checking OpenFetch..."
-
-if [ ! -f "$MAIN_FILE" ]; then
-    echo ""
-    echo "ERROR: OpenFetch CLI was not found:"
-    echo "$MAIN_FILE"
-    exit 1
-fi
-
-echo "OpenFetch CLI found."
-
-# --------------------------------------------------
-# Create installation directory
-# --------------------------------------------------
-
-echo "[3/5] Creating installation directory..."
-
-mkdir -p "$INSTALL_DIR"
-
-# --------------------------------------------------
-# Create launcher
-# --------------------------------------------------
-
-echo "[4/5] Creating openfetch command..."
-
-cat > "$LAUNCHER" <<EOF
+cat > "$bin_dir/openfetch" <<EOF
 #!/usr/bin/env bash
-
-exec node "$MAIN_FILE" "\$@"
+exec "$install_dir/venv/bin/python" "$install_dir/openfetch.py" "\$@"
 EOF
+chmod +x "$bin_dir/openfetch"
 
-chmod +x "$LAUNCHER"
-
-echo "Created:"
-echo "  $LAUNCHER"
-
-# --------------------------------------------------
-# Add ~/.local/bin to PATH
-# --------------------------------------------------
-
-echo "[5/5] Updating PATH..."
-
-add_to_path() {
-    local file="$1"
-
-    if [ -f "$file" ]; then
-        if ! grep -Fq 'export PATH="$HOME/.local/bin:$PATH"' "$file"; then
-            printf '\n# OpenFetch\nexport PATH="$HOME/.local/bin:$PATH"\n' >> "$file"
-            echo "Added ~/.local/bin to $file"
-        else
-            echo "~/.local/bin is already in $file"
-        fi
+path_line='export PATH="$HOME/.local/bin:$PATH"'
+for rc_file in "$HOME/.bashrc" "$HOME/.zshrc"; do
+    if [[ -f "$rc_file" ]] && ! grep -Fq '$HOME/.local/bin' "$rc_file"; then
+        printf '\n%s\n' "$path_line" >> "$rc_file"
     fi
-}
+done
 
-case "$SHELL" in
-    */zsh)
-        add_to_path "$HOME/.zshrc"
-        ;;
-    */fish)
-        if [ -d "$HOME/.config/fish" ]; then
-            FISH_CONFIG="$HOME/.config/fish/config.fish"
-
-            if ! grep -Fq 'set -gx PATH $HOME/.local/bin $PATH' "$FISH_CONFIG" 2>/dev/null; then
-                printf '\n# OpenFetch\nset -gx PATH $HOME/.local/bin $PATH\n' >> "$FISH_CONFIG"
-                echo "Added ~/.local/bin to $FISH_CONFIG"
-            else
-                echo "~/.local/bin is already in $FISH_CONFIG"
-            fi
-        fi
-        ;;
-    *)
-        add_to_path "$HOME/.bashrc"
-        ;;
-esac
-
-# --------------------------------------------------
-# Finish
-# --------------------------------------------------
-
-echo ""
-echo "=================================="
-echo "       Installation complete!"
-echo "=================================="
-echo ""
-
-echo "Open a NEW terminal or reload your shell."
-echo ""
-echo "Then try:"
-echo ""
-echo "  openfetch --version"
-echo "  openfetch --help"
-echo "  openfetch latest"
-echo "  openfetch releases"
-echo ""
-
-# Make it available immediately in the current shell
-export PATH="$HOME/.local/bin:$PATH"
-
-echo "Testing OpenFetch..."
-echo ""
-
-"$LAUNCHER" --version
-
-echo ""
-echo "OpenFetch is ready!"
+echo
+echo "OpenFetch installed!"
+echo "Try: openfetch"
+echo "Installed in: $install_dir"
+if [[ ":$PATH:" != *":$bin_dir:"* ]]; then
+    echo "Note: ~/.local/bin was added to shell configuration. Restart your shell or run:"
+    echo '  export PATH="$HOME/.local/bin:$PATH"'
+fi
