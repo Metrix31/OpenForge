@@ -40,7 +40,7 @@ Each project is designed to solve real problems and provide practical alternativ
 | NoteForge   | Open-source markdown editor with gui    | ✅ Released |
 | PackForge   | Open-source ZIP, TAR program            | ✅ Released |
 | Vyrnex Studio | Open-source IDE                       | 🔨 In Developement ⚠️ Early Access |
-| ScriptForge | Open-source progaming language **(ScriptForge REPO)** | 🔨 In Developement |
+| ScriptForge | Open-source progaming language **(ScriptForge REPO)** | 🔨 In Developement ⚠️ Early Access ( v0.1.0 ) |
 | ???         | Open-source OSINT tools **(OTHER REPO)** | 🚧 Planned |
 | CinderMind  | Open-source AI-Harness                  | 🚧 Planned |
 | OpenForge app | desktop gui for entire OpenForge      | 🚧 Planned |
