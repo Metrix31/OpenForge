@@ -41,10 +41,10 @@ Each project is designed to solve real problems and provide practical alternativ
 | PackForge   | Open-source ZIP, TAR program            | ✅ Released |
 | Vyrnex Studio | Open-source IDE                       | 🔨 In Developement ⚠️ Early Access |
 | ScriptForge | Open-source progaming language **(ScriptForge REPO)** | 🔨 In Developement ⚠️ Early Access ( v0.1.0 ) |
-| ???         | Open-source OSINT tools **(OTHER REPO)** | 🚧 Planned |
+| AstraxOS    | Open-source linux distro         | 🚧 Planned |
 | CinderMind  | Open-source AI-Harness                  | 🚧 Planned |
 | OpenForge app | desktop gui for entire OpenForge      | 🚧 Planned |
-| AstraxOS    | Open-source linux distro         | 🚧 Planned |
+| ???         | Open-source OSINT tools **(OTHER REPO)** | 🚧 Planned |
 | Coming soon | New tools are currently in development and planned. | 🚧 Planned |
 
 More projects will be announced as development progresses.
