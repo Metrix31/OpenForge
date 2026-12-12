@@ -42,7 +42,7 @@ Each project is designed to solve real problems and provide practical alternativ
 | Vyrnex Studio | Open-source IDE                       | 🔨 In Developement ⚠️ Early Access |
 | ScriptForge | Open-source progaming language **(ScriptForge REPO)** | 🔨 In Developement ⚠️ Early Access ( v0.2.0 ) |
 | AstraxOS    | Open-source linux distro         | 🔨 In Developement |
-| CinderMind  | Open-source AI-Harness                  | 🚧 Planned |
+| CinderMind  | Open-source AI-Harness                  | 🔨 In Developement |
 | OpenForge app | desktop gui for entire OpenForge      | 🚧 Planned |
 | ???         | Open-source OSINT tools **(OTHER REPO)** | 🚧 Planned |
 | Coming soon | New tools are currently in development and planned. | 🚧 Planned |
