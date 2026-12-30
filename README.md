@@ -39,6 +39,7 @@ Each project is designed to solve real problems and provide practical alternativ
 | OpenEdit    | Terminal text editor                    | ✅ Released |
 | NoteForge   | Open-source markdown editor with gui    | ✅ Released |
 | PackForge   | Open-source ZIP, TAR program            | ✅ Released |
+| KeyForge    | Open-source Authenticator app for andorid and ios **(KeyForge repo)** | 🔨 In Developement |
 | Vyrnex Studio | Open-source IDE                       | 🔨 In Developement ⚠️ Early Access |
 | ScriptForge | Open-source progaming language **(ScriptForge REPO)** | 🔨 In Developement ⚠️ Early Access ( v0.2.0 ) |
 | AstraxOS    | Open-source linux distro         | 🔨 In Developement |
